@@ -1,0 +1,25 @@
+real x (1000), y (1000),  dy, dx, S, y1
+Integer i 
+
+open (1,file="dados.dat", status="old") !Arquivo para ser lido
+open (2,file="dadosnormalizados.dat") !Arquivo com os dados
+
+do i = 1, 600
+    read(1,*) x(i), y(i)
+ENDDO
+
+S = 0
+
+do i = 1,599
+    dx = ABS(x(i+1)-x(i)) !Variação da altura do trapézio
+    dy = (y(i+1)+y(i)) !Soma das bases do trapézio
+    S = S + (dy*dx)/2 !Somatório para integral
+ENDDO
+
+write(*,*) S !Valor da integral
+
+do i = 1, 600
+    y1 = y(i)/S !Valor de y normalizado 
+    write (2,*) x(i), y1 !Escrita dos dados normalizados
+enddo
+End
